@@ -1,0 +1,79 @@
+# =============================================================
+# Northwind ETL Project — Dependencias
+# =============================================================
+#
+# Instalación:
+#   pip install -r requirements.txt
+#
+# Versión mínima de Python requerida: 3.10
+#
+# Para crear un entorno virtual antes de instalar:
+#   python -m venv venv
+#   source venv/bin/activate        # macOS / Linux
+#   venv\Scripts\activate           # Windows
+#   pip install -r requirements.txt
+# =============================================================
+
+
+# -------------------------------------------------------------
+# MANIPULACIÓN DE DATOS
+# -------------------------------------------------------------
+
+# pandas — DataFrames, limpieza, transformación y tipos de datos
+# Versión 2.x requerida para soporte completo de tipos nullable
+# (Int64, string) y pandas.ArrowDtype
+pandas==2.2.2
+
+# numpy — operaciones numéricas (dependencia de pandas)
+numpy==1.26.4
+
+
+# -------------------------------------------------------------
+# BASE DE DATOS
+# -------------------------------------------------------------
+
+# SQLAlchemy — ORM y toolkit SQL
+# Usado en extract.py para inspeccionar tablas de SQLite
+# y en engine.py como utilidad de conexión
+sqlalchemy==2.0.30
+
+# sqlite3 viene incluido en la librería estándar de Python
+# No requiere instalación adicional
+
+
+# -------------------------------------------------------------
+# FORMATO PARQUET
+# -------------------------------------------------------------
+
+# pyarrow — backend de Apache Arrow para lectura/escritura Parquet
+# Requerido por pandas.to_parquet(engine="pyarrow") y
+# por parquet_export.py para manejo de DataFrames vacíos
+# con tipos nullable (pa.Schema.from_pandas)
+pyarrow==16.1.0
+
+
+# -------------------------------------------------------------
+# DATA WAREHOUSE — CAPA GOLD
+# -------------------------------------------------------------
+
+# DuckDB — motor OLAP embebido para la capa Gold (Data Warehouse)
+# Reemplaza a SQLite en el modelo estrella porque:
+#   - Es OLAP nativo (consultas analíticas rápidas)
+#   - Lee Parquet directamente sin carga previa
+#   - SQL estándar con window functions, pivot, etc.
+#   - Exporta a Parquet con COPY (más rápido que pandas)
+#   - Se conecta igual que SQLite (archivo .db embebido)
+# Documentación: https://duckdb.org/docs/
+duckdb==1.2.1
+
+
+# -------------------------------------------------------------
+# NOTEBOOKS (opcional — solo si usas Jupyter)
+# -------------------------------------------------------------
+
+# jupyter — entorno de notebooks interactivos
+# Solo necesario para ejecutar los notebooks en /notebooks/
+jupyter==1.0.0
+
+# ipykernel — kernel de Python para Jupyter
+ipykernel==6.29.4

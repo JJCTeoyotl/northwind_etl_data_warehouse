@@ -1,0 +1,81 @@
+# =============================================================
+# Northwind ETL Project — .gitignore
+# =============================================================
+#
+# Excluye archivos generados, entornos virtuales, cachés,
+# secretos y artefactos del sistema operativo.
+# =============================================================
+
+
+# ── Entorno virtual ──────────────────────────────────────
+venv/
+.venv/
+env/
+.env/
+
+
+# ── Python caché ─────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+*.egg
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+
+# ── Datos generados por el pipeline ──────────────────────
+# Los datos se regeneran con cada ejecución del ETL,
+# no deben versionarse.
+data/raw/
+data/output/
+data/metadata/
+data/gold/
+data/parquet/
+data/parquet_gold/
+
+
+# ── Logs ─────────────────────────────────────────────────
+logs/
+*.log
+
+
+# ── Notebooks (outputs) ──────────────────────────────────
+# Los notebooks (.ipynb) pueden incluir outputs grandes
+# y datos sensibles. Mejor versionarlos limpios.
+notebooks/.ipynb_checkpoints/
+
+
+# ── IDE / Editor ─────────────────────────────────────────
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+
+# ── Jupyter ──────────────────────────────────────────────
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+
+
+# ── Archivos temporales de sistema ───────────────────────
+.DS_Store
+*.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Desktop.ini
+
+
+# ── Archivos de test / debug ─────────────────────────────
+test_*.py
+debug_*.py
+/tmp/
